@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0957d9">
+<title>ATL MARKET</title>
+<meta name="description" content="ATL MARKET — tiered card shop: discount, high-Q and top-tier bases, fullz and row data, instant delivery.">
+<link rel="preconnect" href="https://flagcdn.com">
+<link rel="stylesheet" href="app.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+<div id="app">
+  <!-- ================= HEADER ================= -->
+  <header class="top-navigation" id="topnav">
+    <div class="nav-left">
+      <a class="logo" href="#/dashboard"><span class="logo-hyper">ATL&nbsp;</span><span class="logo-market">MARKET</span></a>
+    </div>
+    <nav class="main-navigation">
+      <a class="nav-item" data-nav="dashboard" href="#/dashboard"><span class="nav-label">Dashboard</span></a>
+      <a class="nav-item" data-nav="transactions" href="#/transactions"><span class="nav-label">Orders</span></a>
+      <a class="nav-item" data-nav="cart" href="#/cart"><span class="nav-label">Shopping Cart</span><span class="nav-badge hidden" id="cartBadge">0</span></a>
+      <a class="nav-item" data-nav="tickets" href="#/tickets"><span class="nav-label">Support Ticket</span></a>
+      <a class="nav-item" data-nav="merchant" href="#/merchant-demo"><span class="nav-label">Become a seller</span></a>
+    </nav>
+    <div class="nav-right">
+      <div class="user-dropdown-container">
+        <div class="wallet-balance" id="walletBtn">
+          <span class="balance-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5.5A2.5 2.5 0 0 1 3 16.5v-9Z"/><path d="M3 8h18"/><path d="M16 12.5h3"/></svg>
+          </span>
+          <span class="balance-amount">$<span id="balanceVal">0.00</span></span>
+        </div>
+        <div class="user-dropdown" id="userDrop">
+          <div class="user-avatar" id="userInitial">R</div>
+          <span class="user-name" id="userName">atl_customer</span>
+          <div class="dropdown-arrow"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M7 10L12 15L17 10H7Z" fill="currentColor"/></svg></div>
+          <div class="user-menu" id="userMenu">
+            <span class="greeting">Hi <b id="userName2">atl_customer</b></span>
+            <a class="menu-link" href="#/settings">Settings</a>
+            <a class="menu-link" href="#/notifications">Notifications</a>
+            <a class="menu-link" href="#/members">Members Club</a>
+            <div class="menu-link danger" id="logoutBtn">Logout</div>
+          </div>
+        </div>
+        <button class="notification-btn" id="bellBtn" aria-label="bell">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a6 6 0 0 0-6 6v3.6l-1.6 2.7A1 1 0 0 0 5.3 16h13.4a1 1 0 0 0 .9-1.7L18 11.6V8a6 6 0 0 0-6-6Zm0 20a3 3 0 0 0 2.8-2H9.2A3 3 0 0 0 12 22Z"/></svg>
+          <span class="badge-count" id="bellCount">3</span>
+        </button>
+        <div class="lang-root">
+          <div class="selector-trigger" id="langTrigger"><img class="flag-icon" src="https://flagcdn.com/w40/us.png" alt="US"><span class="code">US</span></div>
+          <div class="language-dropdown-menu" id="langMenu">
+            <div class="menu-item menu-item-active" data-lang="en"><img class="flag-icon-menu" src="https://flagcdn.com/w40/us.png" alt="US"><span class="name">English</span></div>
+            <div class="menu-item" data-lang="ru"><img class="flag-icon-menu" src="https://flagcdn.com/w40/ru.png" alt="RU"><span class="name">Русский</span></div>
+            <div class="menu-item" data-lang="vi"><img class="flag-icon-menu" src="https://flagcdn.com/w40/vn.png" alt="VN"><span class="name">Tiếng Việt</span></div>
+            <div class="menu-item" data-lang="cn"><img class="flag-icon-menu" src="https://flagcdn.com/w40/cn.png" alt="CN"><span class="name">中文</span></div>
+          </div>
+        </div>
+        <button class="mobile-menu-btn" id="drawerBtn" aria-label="menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MOBILE DRAWER ================= -->
+  <aside class="drawer" id="drawer">
+    <div class="drawer-profile">
+      <div class="drawer-avatar" id="drawerInitial">R</div>
+      <div>
+        <div class="notif-title">Hi <b id="drawerName">atl_customer</b></div>
+        <div class="tiny muted">ID: 884219</div>
+      </div>
+    </div>
+    <div class="drawer-wallet">
+      <div>
+        <div class="tiny muted">Balance</div>
+        <div class="promo-brand">$<span id="drawerBalance">0.00</span></div>
+      </div>
+      <button class="btn btn-sm btn-soft-blue" data-goto="#/wallet">Recharge</button>
+    </div>
+    <a class="drawer-item" data-nav="dashboard" href="#/dashboard">Dashboard</a>
+    <a class="drawer-item" data-nav="transactions" href="#/transactions">Orders</a>
+    <a class="drawer-item" data-nav="cart" href="#/cart">Shopping Cart</a>
+    <a class="drawer-item" data-nav="tickets" href="#/tickets">Support Ticket</a>
+    <a class="drawer-item" data-nav="merchant" href="#/merchant-demo">Become a seller</a>
+    <a class="drawer-item" href="#/settings">Settings</a>
+    <a class="drawer-item" href="#/notifications">Notifications</a>
+    <a class="drawer-item" href="#/members">Members Club</a>
+    <div class="drawer-sep"><div class="drawer-item danger" id="drawerLogout">Logout</div></div>
+  </aside>
+  <div class="scrim" id="drawerScrim"></div>
+
+  <!-- ================= VIEW ================= -->
+  <main class="main" id="main">
+    <div class="page-wrap" id="view"></div>
+    <div class="footer">© 2019–2026 ATL MARKET. All Rights Reserved.</div>
+  </main>
+
+  <!-- ================= MODAL ROOT ================= -->
+  <div class="scrim" id="modalScrim"><div id="modalRoot"></div></div>
+  <div class="toasts" id="toasts"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
